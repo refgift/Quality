@@ -51,7 +51,7 @@ static const char* COMPLEXITY_KWS[] = {
 static const size_t NUM_KWS = sizeof(COMPLEXITY_KWS) / sizeof(COMPLEXITY_KWS[0]);
 
 static const char* SUPPORTED_EXTS[] = {
-    ".c", ".cpp", ".h", ".hpp", ".py", ".js", ".java", ".ts", ".go", ".rs", NULL
+    ".h", ".hpp", ".fst", ".py", ".js", ".java", ".ts", ".go", ".rs", NULL
 };
 
 static bool match_ic(const char* s, const char* p) {
@@ -396,7 +396,7 @@ int main(int argc, char** argv) {
         process_directory(target, &sum, &nfiles, &any);
         if (any && nfiles > 0) {
             double avg = sum / nfiles;
-            printf("\n DIRECTORY AVERAGE QUALITY TEMPERATURE: %.1fF\n", avg);
+            printf("\n DIRECTORY AVERAGE QUALITY TEMPERATURE: %.1fF - %s\n", avg, get_interpretation(avg));
         }
     } else {
         char* content = read_file(target);

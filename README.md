@@ -11,4 +11,4 @@ Run: `./quality file.py` or `./quality .` or `./quality - < code.c`
 
 - Start with frozen - you have brought it to life.
 - Work to heat it up - get it up to good solid code, 80 degrees.
-
+- Unless explicit, it looks only at the c and c++ header files and other defaults.
