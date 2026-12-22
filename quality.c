@@ -63,14 +63,26 @@ static bool match_ic(const char* s, const char* p) {
     return true;
 }
 
+static bool is_ident_char(unsigned char c) {
+    return (bool)(isalnum(c) || c == '_');
+}
+
+/* Count keyword hits. Alnum keywords require identifier boundaries so
+   "undo"/"document"/"noexcept" do not inflate complexity via "do"/"except". */
 static int count_substr_ic(const char* text, const char* sub) {
     if (!*sub) return 0;
     int count = 0;
     size_t sl = strlen(sub);
+    const bool wordish = is_ident_char((unsigned char)sub[0]);
     const char* t = text;
     while (*t) {
         if (match_ic(t, sub)) {
-            ++count;
+            bool ok = true;
+            if (wordish) {
+                if (t > text && is_ident_char((unsigned char)t[-1])) ok = false;
+                if (is_ident_char((unsigned char)t[sl])) ok = false;
+            }
+            if (ok) ++count;
             t += sl;
         } else {
             ++t;
